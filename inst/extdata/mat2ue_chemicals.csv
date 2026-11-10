@@ -1,0 +1,6 @@
+product;mat2ue;unit;source
+hvc;0.66;2017$/kg;https://businessanalytiq.com/procurementanalytics/index/ethylene-price-index/
+fertilizer;0.73;2017$/kgN;https://farmdocdaily.illinois.edu/wp-content/uploads/2023/06/06132023_fig1.png 2020 Global Average
+methFinal;0.37;2017$/kg;https://www.methanex.com/about-methanol/pricing/ 2020 Global Average
+ammoFinal;0.69;2017$/kg;https://businessanalytiq.com/procurementanalytics/index/ammonia-price-index/ 2020 Global Average
+OtherChem;1;2017$/2017$;OtherChem is measured in value added directly

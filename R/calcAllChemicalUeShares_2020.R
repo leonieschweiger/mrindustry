@@ -8,24 +8,14 @@
 calcAllChemicalUeShares_2020 <- function() {
   
   # ---------------------------------------------------------------------------
-  # Define Material-to-UE Conversion Factors
-  #    - p37_mat2ue: Conversion factors (mat2ue) for selected products.
-  #      The conversion factors are expressed in 2017$/kg or 2017$/kgN.
+  # Material-to-UE Conversion Factors (mat2ue)
+  #    - ue_chemicals is measured in value added (trn$2017), material in Gt,
+  #      so mat2ue is the material price in trn$2017/Gt = 2017$/kg (2017$/kgN for fertilizer).
+  #    - constants and sources are documented in inst/extdata/mat2ue_chemicals.csv
   # ---------------------------------------------------------------------------
-  
-  p37_mat2ue <- data.frame(
-    Product = c("hvc", "fertilizer", "methFinal", "ammoFinal"),
-    mat2ue = c(0.66, 0.73, 0.37, 0.69),  # Conversion factors
-    Unit = c("2017$/kg", "2017$/kgN", "2017$/kg", "2017$/kg")
-  )
-  #ue_chemicals is measured in value_added (trn$2017), whilst material is measured in Gt
-  #So this is the price of material in trn$2017/Gt = $2017/kg
-  #compiled by Qianzhi from several sources, documentation in "Market price of chemicals.xlsx"
-  #p37_mat2ue(t,all_regi,"hvc","ue_chemicals") = 0.66; !!2017$/kg Source: https://businessanalytiq.com/procurementanalytics/index/ethylene-price-index/
-  #p37_mat2ue("fertilizer","ue_chemicals") = 0.73; !!2017$/kgN Source: https://farmdocdaily.illinois.edu/wp-content/uploads/2023/06/06132023_fig1,png 2020 Global Average
-  #p37_mat2ue("methFinal","ue_chemicals") = 0.37; !!2017$/kg Source: https://www.methanex.com/about-methanol/pricing/ 2020 Global Average
-  #p37_mat2ue("ammoFinal","ue_chemicals") = 0.69; !!2017$/kg Source: https://businessanalytiq.com/procurementanalytics/index/ammonia-price-index/ 2020 Global Average
-  
+  p37_mat2ue <- toolGetMapping("mat2ue_chemicals.csv", where = "mrindustry") %>%
+    select(Product = "product", "mat2ue")
+
   # ---------------------------------------------------------------------------
   # Calculate Chemical Flow UE for 2020
   #    - Retrieve ChemicalFlow data for 2020, remove unwanted columns, and filter out 

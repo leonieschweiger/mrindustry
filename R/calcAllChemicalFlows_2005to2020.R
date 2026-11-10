@@ -9,15 +9,11 @@
 calcAllChemicalFlows_2005to2020 <- function() {
   
   # ---------------------------------------------------------------------------
-  # Define Conversion Factors (p37_mat2ue)
-  #    - Conversion factors (mat2ue) for each product in 2005$/kg (or 2005$/kgN)
+  # Conversion Factors (mat2ue) for each product in 2017$/kg (2017$/kgN, OtherChem 2017$/2017$),
+  # documented in inst/extdata/mat2ue_chemicals.csv
   # ---------------------------------------------------------------------------
-  
-  p37_mat2ue <- data.frame(
-    Product = c("hvc", "fertilizer", "methFinal", "ammoFinal","OtherChem"),
-    mat2ue = c(0.66, 0.73, 0.37, 0.69, 1),  # Conversion factors
-    Unit = c("2017$/kg", "2017$/kgN", "2017$/kg", "2017$/kg","2017$/2017$")
-  )
+  p37_mat2ue <- toolGetMapping("mat2ue_chemicals.csv", where = "mrindustry") %>%
+    select(Product = "product", "mat2ue")
   
   # ---------------------------------------------------------------------------
   # Retrieve and Combine AllChemicalUeShare_2020 and Industry Demand Data
@@ -26,7 +22,7 @@ calcAllChemicalFlows_2005to2020 <- function() {
   #    - Join these datasets and calculate Material_Flow as:
   #         Material_Flow = (Value.x from AllChemicalUeShare_2020 * Value.y from feIndustry) / mat2ue
   # ---------------------------------------------------------------------------
-  AllChemicalUeShares_2020 <- calcOutput("AllChemicalUeShares_2020", round = 8, regionmapping = "regionmapping_21_EU11.csv") %>% 
+  AllChemicalUeShares_2020 <- calcOutput("AllChemicalUeShares_2020", regionmapping = "regionmapping_21_EU11.csv") %>% 
     as.data.frame() %>%
     select(-"Cell", -"Year")
   
