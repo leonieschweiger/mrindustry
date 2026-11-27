@@ -1,8 +1,8 @@
 Type: Package
 Package: mrindustry
 Title: input data generation for the REMIND industry module
-Version: 1.5.0
-Date: 2026-11-04
+Version: 1.7.0
+Date: 2026-11-26
 Authors@R: c(
     person(given = "Falk", family = "Benke", email = "benke@pik-potsdam.de",
            role = c("aut", "cre")),
@@ -53,5 +53,6 @@ Imports:
     zoo
 Suggests:
     testthat,
+    withr
 Encoding: UTF-8
 Config/roxygen2/version: 8.1.1

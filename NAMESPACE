@@ -15,8 +15,10 @@ export(convertADVANCE_WP2)
 export(convertMueller)
 export(convertUNIDO)
 export(convertUSGS)
+export(getSources_mrindustry)
 export(readADVANCE_WP2)
 export(readIEA_WEIO_2014)
+export(readMFA)
 export(readMueller)
 export(readUNIDO)
 export(readUSGS)
@@ -115,6 +117,7 @@ importFrom(magclass,
 )
 importFrom(magrittr,"%>%")
 importFrom(mrcommonsenergy,toolGetIEAYear)
+importFrom(purrr,map2)
 importFrom(quitte,
   add_countrycode_,
   as.quitte,
